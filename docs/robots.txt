@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haija.github.io/Slipstream/sitemap.xml

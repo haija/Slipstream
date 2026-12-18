@@ -4,24 +4,133 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Slipstream — Smart Dock Auto-Hide &amp; Smooth Spaces for macOS</title>
-  <meta name="description" content="A lightweight, open-source macOS menu-bar utility for zero-resize smart Dock auto-hide and silky, tunable desktop switching — with SIP enabled." />
-  <meta property="og:title" content="Slipstream — Smart Dock Auto-Hide &amp; Smooth Spaces for macOS" />
-  <meta property="og:description" content="Zero-resize smart Dock auto-hide and smooth, tunable desktop switching for macOS. Free, open-source, SIP enabled." />
-  <meta property="og:image" content="https://haija.github.io/Slipstream/assets/hero.jpg" />
+  <meta name="description" content="Free, open-source macOS menu-bar utility combining zero-resize Dock intellihide with smooth, faster Spaces switching — with SIP enabled." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="canonical" href="https://haija.github.io/Slipstream/" />
+
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Slipstream" />
+  <meta property="og:url" content="https://haija.github.io/Slipstream/" />
+  <meta property="og:title" content="Slipstream — Smart Dock Auto-Hide &amp; Smooth Spaces for macOS" />
+  <meta property="og:description" content="Zero-resize macOS Dock intellihide and smooth, tunable Spaces switching — free, open-source, 100% local, and SIP enabled." />
+  <meta property="og:image" content="https://haija.github.io/Slipstream/assets/og-card.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Slipstream — Smart Dock Auto-Hide and Smooth Spaces for macOS" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Slipstream — Smart Dock Auto-Hide &amp; Smooth Spaces for macOS" />
+  <meta name="twitter:description" content="Zero-resize macOS Dock intellihide and smooth, tunable Spaces switching — free, open-source, and SIP enabled." />
+  <meta name="twitter:image" content="https://haija.github.io/Slipstream/assets/og-card.jpg" />
+  <meta name="twitter:image:alt" content="Slipstream — Smart Dock Auto-Hide and Smooth Spaces for macOS" />
+
   <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Slipstream",
+    "headline": "Smart Dock Auto-Hide & Smooth Spaces for macOS",
+    "description": "A lightweight, open-source macOS menu-bar utility combining zero-resize smart Dock auto-hide (intellihide) with smooth, tunable desktop Spaces switching while keeping System Integrity Protection (SIP) enabled.",
+    "url": "https://haija.github.io/Slipstream/",
+    "downloadUrl": "https://github.com/haija/Slipstream/releases/download/v1.0.0/Slipstream-1.0.0-arm64.dmg",
+    "softwareVersion": "1.0.0",
+    "operatingSystem": "macOS 27 (Apple Silicon)",
+    "applicationCategory": "UtilitiesApplication",
+    "isAccessibleForFree": true,
+    "license": "https://github.com/haija/Slipstream/blob/main/LICENSE",
+    "image": "https://haija.github.io/Slipstream/assets/og-card.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "haija",
+      "url": "https://github.com/haija"
+    },
+    "sameAs": [
+      "https://github.com/haija/Slipstream"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I auto-hide the macOS Dock only when a window overlaps it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Slipstream brings Linux-style intellihide to macOS: it keeps the native bottom Dock visible when your focused window leaves room and smoothly hides it when a window overlaps the Dock area, without shrinking or shifting maximized windows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Slipstream resize maximized windows when the Dock appears?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Slipstream holds the native Dock open as an overlay while preserving the full-height work area, so maximized windows keep every vertical pixel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I speed up macOS Spaces desktop switching without disabling SIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Slipstream accelerates Control + Left/Right desktop switching and optionally trims the springy settling tail on trackpad swipes while keeping System Integrity Protection (SIP) fully enabled. You can pick Instant, 100–600 ms, Native pace (no bounce), or macOS original."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does macOS show a Gatekeeper warning on first launch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Slipstream is a free, community open-source app that is ad-hoc signed and not notarized. Verify the SHA-256 checksum, then use System Settings → Privacy & Security → Open Anyway (or run xattr -dr com.apple.quarantine /Applications/Slipstream.app)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Slipstream send data over the internet or record keystrokes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Slipstream makes zero network requests, contains zero telemetry, and never records typed text, window titles, or clipboard contents. Local diagnostic logs are stored only on your Mac in ~/Library/Logs/Slipstream/session.log with mode 0600."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What macOS versions and Macs are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Slipstream 1.0.0 is built for Apple Silicon Macs running macOS 27 with the Dock positioned at the bottom of the screen. You can install it via Homebrew Cask, the Release DMG, or build directly from Swift source."
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #090b10;
       --bg-elev: #11141d;
-      --bg-card: rgba(20, 24, 35, 0.72);
+      --bg-card: rgba(20, 24, 35, 0.74);
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 138, 66, 0.32);
+      --border-strong: rgba(255, 138, 66, 0.34);
       --text: #f5f7fb;
       --muted: #98a2b6;
       --orange: #ff6b1a;
       --orange-bright: #ff9447;
-      --orange-glow: rgba(255, 107, 26, 0.24);
       --radius-lg: 24px;
       --radius-md: 16px;
       --max-w: 1120px;
@@ -37,6 +146,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
     body {
       background:
         radial-gradient(900px 520px at 50% -80px, rgba(255, 107, 26, 0.16), transparent 68%),
@@ -47,6 +161,11 @@
     }
 
     a { color: inherit; text-decoration: none; }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--orange-bright);
+      outline-offset: 3px;
+    }
 
     .container {
       max-width: var(--max-w);
@@ -61,7 +180,7 @@
       z-index: 50;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(9, 11, 16, 0.74);
+      background: rgba(9, 11, 16, 0.78);
       border-bottom: 1px solid var(--border);
     }
 
@@ -90,7 +209,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       font-size: 14px;
       color: var(--muted);
     }
@@ -142,7 +261,7 @@
 
     /* Hero */
     .hero {
-      padding: 82px 0 64px;
+      padding: 78px 0 64px;
       text-align: center;
     }
 
@@ -181,7 +300,7 @@
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.05;
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto 20px;
       background: linear-gradient(180deg, #ffffff 35%, #b9c2d4 100%);
       -webkit-background-clip: text;
@@ -195,8 +314,8 @@
     }
 
     .hero-sub {
-      max-width: 650px;
-      margin: 0 auto 34px;
+      max-width: 670px;
+      margin: 0 auto 32px;
       font-size: clamp(17px, 2.2vw, 20px);
       color: var(--muted);
       line-height: 1.55;
@@ -210,10 +329,45 @@
       margin-bottom: 18px;
     }
 
+    .brew-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px 9px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 13px;
+      color: #ffb882;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+
+    .brew-bar code {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: rgba(255, 107, 26, 0.16);
+      border: 1px solid rgba(255, 138, 66, 0.32);
+      color: #ffd3b0;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover { background: rgba(255, 107, 26, 0.28); color: #fff; }
+
     .hero-meta {
       font-size: 13px;
       color: #7c869b;
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
 
     .showcase-frame {
@@ -227,12 +381,13 @@
     .showcase-frame img {
       display: block;
       width: 100%;
+      height: auto;
       border-radius: calc(var(--radius-lg) - 8px);
     }
 
     /* Sections */
     section {
-      padding: 88px 0;
+      padding: 84px 0;
     }
 
     .section-kicker {
@@ -255,7 +410,7 @@
     .section-lead {
       font-size: 18px;
       color: var(--muted);
-      max-width: 680px;
+      max-width: 700px;
       margin-bottom: 40px;
     }
 
@@ -271,6 +426,7 @@
     .feature-media img {
       display: block;
       width: 100%;
+      height: auto;
     }
 
     .grid-3 {
@@ -321,6 +477,40 @@
       font-size: 18px;
     }
 
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    thead th.col-hl { color: var(--orange-bright); }
+    tbody tr:last-child td { border-bottom: none; }
+    td.col-hl { color: #fff; font-weight: 520; background: rgba(255, 107, 26, 0.045); }
+    td.col-muted { color: var(--muted); }
+
     /* Interactive Speed Feel Preview */
     .demo-panel {
       margin-top: 32px;
@@ -339,15 +529,8 @@
       margin-bottom: 20px;
     }
 
-    .demo-header h3 {
-      font-size: 18px;
-      font-weight: 620;
-    }
-
-    .demo-header span {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
+    .demo-header h3 { font-size: 18px; font-weight: 620; }
+    .demo-header span { font-size: 13.5px; color: var(--muted); }
 
     .preset-row {
       display: flex;
@@ -417,17 +600,8 @@
       color: #d6dceb;
     }
 
-    .traffic-lights {
-      display: flex;
-      gap: 6px;
-    }
-
-    .traffic-lights i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: block;
-    }
+    .traffic-lights { display: flex; gap: 6px; }
+    .traffic-lights i { width: 9px; height: 9px; border-radius: 50%; display: block; }
 
     .demo-controls {
       display: flex;
@@ -477,6 +651,56 @@
       overflow-x: auto;
     }
 
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.faq-item summary {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--orange-bright);
+      font-size: 20px;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
     /* Download CTA banner */
     .cta-box {
       text-align: center;
@@ -511,12 +735,7 @@
       gap: 16px;
     }
 
-    .footer-links {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
     .footer-links a:hover { color: var(--text); }
 
     @media (max-width: 860px) {
@@ -527,16 +746,18 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav aria-label="Primary">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="assets/icon.png" alt="Slipstream icon" />
+      <a href="./" class="brand">
+        <img src="assets/icon.png" alt="Slipstream macOS app icon" width="34" height="34" />
         <span>Slipstream</span>
       </a>
       <div class="nav-links">
         <a href="#dock">Smart Dock</a>
         <a href="#spaces">Smooth Spaces</a>
-        <a href="#install">Setup</a>
+        <a href="#compare">Compare</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/haija/Slipstream">GitHub</a>
         <a href="https://github.com/haija/Slipstream/releases/latest" class="btn btn-primary btn-sm">Download DMG</a>
       </div>
@@ -545,11 +766,11 @@
 
   <header class="hero">
     <div class="container">
-      <img src="assets/icon.png" alt="Slipstream macOS App Icon" class="hero-icon" />
-      <div class="pill"><span class="pill-dot"></span> Free &amp; Open Source for macOS 27 (Apple Silicon)</div>
+      <img src="assets/icon.png" alt="Slipstream macOS App Icon" class="hero-icon" width="112" height="112" />
+      <div class="pill"><span class="pill-dot" aria-hidden="true"></span> Free &amp; Open Source for macOS 27 (Apple Silicon)</div>
       <h1>Your Dock disappears on cue. Your Spaces <span class="accent">glide.</span></h1>
       <p class="hero-sub">
-        Slipstream is a native macOS menu-bar utility combining zero-resize smart Dock auto-hide with smooth, customizable desktop switching — all while keeping System Integrity Protection enabled.
+        Slipstream is a native macOS menu-bar utility combining zero-resize smart Dock auto-hide (intellihide) with smooth, faster Spaces desktop switching — all while keeping System Integrity Protection (SIP) enabled.
       </p>
       <div class="hero-actions">
         <a href="https://github.com/haija/Slipstream/releases/latest" class="btn btn-primary">
@@ -559,181 +780,279 @@
           Explore Source on GitHub
         </a>
       </div>
+      <div>
+        <div class="brew-bar">
+          <code id="brew-cmd">brew install --cask haija/tap/slipstream</code>
+          <button type="button" class="copy-btn" id="copy-brew" aria-live="polite">Copy</button>
+        </div>
+      </div>
       <div class="hero-meta">
-        Zero telemetry &nbsp;·&nbsp; No SIP disable &nbsp;·&nbsp; Restores native Dock settings on quit
+        Zero telemetry &nbsp;·&nbsp; SIP enabled &nbsp;·&nbsp; Menu-bar only &nbsp;·&nbsp; Restores native Dock settings on quit
       </div>
       <div class="showcase-frame">
-        <img src="assets/hero.jpg" alt="Slipstream gliding across dark-mode macOS Spaces while the Dock cleanly conceals" />
+        <img src="assets/hero.jpg" alt="Concept illustration of Slipstream gliding smoothly across macOS Spaces while the Dock conceals" width="1344" height="756" fetchpriority="high" />
       </div>
     </div>
   </header>
 
-  <section id="dock">
-    <div class="container">
-      <div class="section-kicker">01 · Smart Dock Auto-Hide</div>
-      <h2>Visible when you have room. Invisible when you need pixels.</h2>
-      <p class="section-lead">
-        Instead of forcing you to choose between a permanently hidden Dock or sacrificed screen height, Slipstream watches your active window and slips the bottom Dock cleanly out of the way — without ever resizing maximized windows.
-      </p>
-      <div class="feature-media">
-        <img src="assets/feature-dock.jpg" alt="Side-by-side comparison showing Dock visible with a small window and tucked away beneath a full-height maximized window" />
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon">↕</div>
-          <h3>Zero Window Resizing</h3>
-          <p>Preserves full-height work area on maximized windows using native overlay reservation so apps never jump or shrink when the Dock appears.</p>
+  <main>
+    <section id="dock">
+      <div class="container">
+        <div class="section-kicker">01 · Smart Dock Auto-Hide (Intellihide)</div>
+        <h2>Visible when you have room. Invisible when you need pixels.</h2>
+        <p class="section-lead">
+          Instead of choosing between a permanently hidden macOS Dock or sacrificed vertical screen space, Slipstream watches your active window and slips the bottom Dock cleanly out of the way — without ever resizing maximized windows.
+        </p>
+        <div class="feature-media">
+          <img src="assets/feature-dock.jpg" alt="Illustration comparing a visible Dock beneath a small window with a hidden Dock beneath a full-height maximized window" width="1344" height="756" loading="lazy" />
         </div>
-        <div class="card">
-          <div class="card-icon">◎</div>
-          <h3>Popup-Aware Focus</h3>
-          <p>Filters transient browser account bubbles and small overlays so clicking a sign-in popup inside a maximized browser doesn't trigger Dock flicker.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⛨</div>
-          <h3>Guardian Restoration</h3>
-          <p>Handles sleep, wake, monitor swaps, and fullscreen Spaces cleanly — and automatically restores your original macOS Dock setting if you quit.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="spaces">
-    <div class="container">
-      <div class="section-kicker">02 · Smooth Desktop Switching</div>
-      <h2>Native feel. None of the sluggish bounce.</h2>
-      <p class="section-lead">
-        Skip macOS's slow spring deceleration without settling for a jarring instant cut. Slipstream glides cleanly across desktops with continuous multi-hop retargeting and coordinated Dock hiding.
-      </p>
-      <div class="feature-media">
-        <img src="assets/feature-spaces.jpg" alt="Smooth horizontal macOS desktop switching across Spaces via keyboard and trackpad" />
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon">⇄</div>
-          <h3>Continuous Retargeting</h3>
-          <p>Tap <span class="kbd">⌃←</span> or <span class="kbd">⌃→</span> rapidly to flow across multiple Spaces in one fluid sweep — works great with mouse buttons mapped to Control + Arrows too.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3>8 Tunable Speeds</h3>
-          <p>Dial in exact timing from <strong>Instant</strong> and <strong>100 ms</strong> up to <strong>600 ms</strong>, or select <strong>Native Pace (No Bounce)</strong> to match your display without the settling delay.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">✦</div>
-          <h3>Faster Trackpad Release</h3>
-          <p>Optional experimental mode preserves 1:1 native finger tracking while you swipe, then finishes committed releases smoothly without the lingering spring tail.</p>
-        </div>
-      </div>
-
-      <div class="demo-panel">
-        <div class="demo-header">
-          <div>
-            <h3>Interactive Pace Preview</h3>
-            <span>Pick a duration below and glide between mock desktops to feel the difference.</span>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">↕</div>
+            <h3>Zero Window Resizing</h3>
+            <p>Preserves full-height work area on maximized windows using native overlay reservation so apps never jump or shrink when the Dock appears.</p>
           </div>
-          <div id="pace-readout" class="kbd">200 ms · Smooth</div>
-        </div>
-        <div class="preset-row" id="presets">
-          <button class="preset-btn" data-ms="0" data-label="Instant">Instant</button>
-          <button class="preset-btn" data-ms="100" data-label="100 ms">100 ms</button>
-          <button class="preset-btn active" data-ms="200" data-label="200 ms">200 ms</button>
-          <button class="preset-btn" data-ms="300" data-label="300 ms">300 ms</button>
-          <button class="preset-btn" data-ms="400" data-label="400 ms">400 ms</button>
-          <button class="preset-btn" data-ms="450" data-label="450 ms">450 ms</button>
-          <button class="preset-btn" data-ms="500" data-label="500 ms">500 ms</button>
-          <button class="preset-btn" data-ms="600" data-label="600 ms">600 ms</button>
-        </div>
-        <div class="spaces-viewport">
-          <div class="spaces-track" id="track">
-            <div class="space-slide">
-              <div class="mock-win">
-                <span class="traffic-lights"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
-                <span>Desktop 1 · Code Editor</span>
-                <span style="color:var(--orange-bright)">Dock Hidden</span>
-              </div>
-              <div style="font-size:12px;color:var(--muted)">Maximized full-height workspace · zero Dock overlap</div>
-            </div>
-            <div class="space-slide">
-              <div class="mock-win">
-                <span class="traffic-lights"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
-                <span>Desktop 2 · Browser &amp; Docs</span>
-                <span style="color:var(--orange-bright)">Dock Hidden</span>
-              </div>
-              <div style="font-size:12px;color:var(--muted)">Coordinated slide · immediate click readiness</div>
-            </div>
-            <div class="space-slide">
-              <div class="mock-win">
-                <span class="traffic-lights"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
-                <span>Desktop 3 · Notes (Compact)</span>
-                <span style="color:#6ee7b7">Dock Shown</span>
-              </div>
-              <div style="font-size:12px;color:var(--muted)">Window clear of Dock zone · Dock reveals smoothly</div>
-            </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">◎</div>
+            <h3>Popup-Aware Focus</h3>
+            <p>Filters transient browser account bubbles and small overlays so clicking a sign-in popup inside a maximized browser doesn't trigger unintended Dock reveals.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">⛨</div>
+            <h3>Guardian Restoration</h3>
+            <p>Handles sleep, wake, monitor swaps, and fullscreen Spaces cleanly — and automatically restores your original macOS Dock setting if you stop or quit.</p>
           </div>
         </div>
-        <div class="demo-controls">
-          <div style="display:flex;gap:10px;">
-            <button class="btn btn-secondary btn-sm" id="prev-space">← Previous Desktop</button>
-            <button class="btn btn-primary btn-sm" id="next-space">Next Desktop →</button>
+      </div>
+    </section>
+
+    <section id="spaces">
+      <div class="container">
+        <div class="section-kicker">02 · Faster, Smoother Spaces Switching</div>
+        <h2>Native feel. None of the sluggish bounce.</h2>
+        <p class="section-lead">
+          Speed up macOS desktop switching without disabling SIP or settling for a jarring instant cut. Slipstream glides cleanly across Spaces with continuous multi-hop retargeting and coordinated Dock hiding.
+        </p>
+        <div class="feature-media">
+          <img src="assets/feature-spaces.jpg" alt="Illustration of smooth horizontal macOS Spaces desktop switching via keyboard shortcuts and trackpad" width="1344" height="756" loading="lazy" />
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">⇄</div>
+            <h3>Continuous Retargeting</h3>
+            <p>Tap <span class="kbd">⌃←</span> or <span class="kbd">⌃→</span> rapidly to flow across multiple Spaces in one fluid sweep — works cleanly with mouse buttons mapped to Control + Arrows too.</p>
           </div>
-          <span style="font-size:13px;color:var(--muted)">Use <span class="kbd">⌃←</span> / <span class="kbd">⌃→</span> in macOS with Slipstream enabled</span>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">⚡</div>
+            <h3>8 Tunable Speeds</h3>
+            <p>Dial in exact timing from <strong>Instant</strong> and <strong>100 ms</strong> up to <strong>600 ms</strong>, or select <strong>Native Pace (No Bounce)</strong> to match your display without the settling delay.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>Faster Trackpad Release</h3>
+            <p>Optional experimental mode preserves 1:1 native finger tracking while you swipe, then finishes committed releases smoothly without the lingering spring tail.</p>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="install">
-    <div class="container">
-      <div class="section-kicker">03 · Quick Setup</div>
-      <h2>Up and gliding in under a minute.</h2>
-      <p class="section-lead">
-        Slipstream lives quietly in your macOS menu bar with independent toggles for every feature.
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="step-num">1</div>
-          <h3>Install the DMG</h3>
-          <p>Download <strong>Slipstream-1.0.0-arm64.dmg</strong> from GitHub Releases and drag <strong>Slipstream.app</strong> into <strong>Applications</strong>.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">2</div>
-          <h3>Allow First Launch</h3>
-          <p>Because Slipstream is community open-source and ad-hoc signed, verify the SHA-256 checksum, then use <a href="https://support.apple.com/en-us/102445" style="color:var(--orange-bright);text-decoration:underline;">Open Anyway</a> in Privacy &amp; Security (or clear only the quarantine flag):</p>
-          <pre>xattr -d com.apple.quarantine /Applications/Slipstream.app</pre>
-        </div>
-        <div class="card">
-          <div class="step-num">3</div>
-          <h3>Grant Accessibility</h3>
-          <p>Enable <strong>Slipstream</strong> under <strong>System Settings → Privacy &amp; Security → Accessibility</strong>, then toggle Dock Auto-Hide and Smooth Desktop Switching from the menu bar. <em>(Because public builds are ad-hoc signed, toggle Accessibility off and back on after replacing the app with a future release.)</em></p>
+        <div class="demo-panel">
+          <div class="demo-header">
+            <div>
+              <h3>Interactive Pace Preview</h3>
+              <span>Pick a duration below and glide between mock desktops to feel the difference.</span>
+            </div>
+            <div id="pace-readout" class="kbd" aria-live="polite">200 ms · Smooth</div>
+          </div>
+          <div class="preset-row" id="presets" role="group" aria-label="Switching duration presets">
+            <button type="button" class="preset-btn" data-ms="0" data-label="Instant" aria-pressed="false">Instant</button>
+            <button type="button" class="preset-btn" data-ms="100" data-label="100 ms" aria-pressed="false">100 ms</button>
+            <button type="button" class="preset-btn active" data-ms="200" data-label="200 ms" aria-pressed="true">200 ms</button>
+            <button type="button" class="preset-btn" data-ms="300" data-label="300 ms" aria-pressed="false">300 ms</button>
+            <button type="button" class="preset-btn" data-ms="400" data-label="400 ms" aria-pressed="false">400 ms</button>
+            <button type="button" class="preset-btn" data-ms="450" data-label="450 ms" aria-pressed="false">450 ms</button>
+            <button type="button" class="preset-btn" data-ms="500" data-label="500 ms" aria-pressed="false">500 ms</button>
+            <button type="button" class="preset-btn" data-ms="600" data-label="600 ms" aria-pressed="false">600 ms</button>
+          </div>
+          <div class="spaces-viewport">
+            <div class="spaces-track" id="track">
+              <div class="space-slide">
+                <div class="mock-win">
+                  <span class="traffic-lights" aria-hidden="true"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
+                  <span>Desktop 1 · Code Editor</span>
+                  <span style="color:var(--orange-bright)">Dock Hidden</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted)">Maximized full-height workspace · zero Dock overlap</div>
+              </div>
+              <div class="space-slide">
+                <div class="mock-win">
+                  <span class="traffic-lights" aria-hidden="true"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
+                  <span>Desktop 2 · Browser &amp; Docs</span>
+                  <span style="color:var(--orange-bright)">Dock Hidden</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted)">Coordinated slide · predictable finite finish</div>
+              </div>
+              <div class="space-slide">
+                <div class="mock-win">
+                  <span class="traffic-lights" aria-hidden="true"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
+                  <span>Desktop 3 · Notes (Compact)</span>
+                  <span style="color:#6ee7b7">Dock Shown</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted)">Window clear of Dock zone · Dock reveals smoothly</div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="prev-space">← Previous Desktop</button>
+              <button type="button" class="btn btn-primary btn-sm" id="next-space">Next Desktop →</button>
+            </div>
+            <span style="font-size:13px;color:var(--muted)">Use <span class="kbd">⌃←</span> / <span class="kbd">⌃→</span> in macOS with Slipstream enabled</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid-2" style="margin-top:24px;">
-        <div class="card">
-          <h3>Privacy-First by Design</h3>
-          <p>Slipstream makes zero network connections, collects zero telemetry, filters desktop-switching and Mission Control shortcut key codes (<code>Control + Arrows</code>, <code>Escape</code>, <code>Return</code>) and gesture events, and never records typed text, window titles, or clipboard contents. Local diagnostics in <code>~/Library/Logs/Slipstream/session.log</code> (mode <code>0600</code>) store app bundle IDs, window frames/roles, process/display/Space IDs, shortcut/gesture metadata, OS version, and transition timing.</p>
-        </div>
-        <div class="card">
-          <h3>System Requirements &amp; Honesty</h3>
-          <p>Built for <strong>Apple Silicon</strong> on <strong>macOS 27</strong> with a <strong>bottom Dock</strong>. Because Apple offers no public API for overlay Dock reservation or Space transition pacing, Slipstream uses private APIs with SIP enabled — Space switching checks capabilities at startup and falls back to native switching if unavailable, while future macOS major versions will need compatibility updates.</p>
+    <section id="compare">
+      <div class="container">
+        <div class="section-kicker">03 · Slipstream vs. Native macOS</div>
+        <h2>What Slipstream adds to stock macOS.</h2>
+        <p class="section-lead">
+          Slipstream keeps your native macOS Dock, Mission Control, and System Integrity Protection intact while filling two workflow gaps macOS doesn't offer settings for.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-hl">Slipstream</th>
+                <th>Native macOS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Smart Dock auto-hide on window overlap (intellihide)</td>
+                <td class="col-hl">Yes — hides when focused window overlaps, reveals when clear</td>
+                <td class="col-muted">Only Always Shown or Always Hidden</td>
+              </tr>
+              <tr>
+                <td>Full-height maximized windows while Dock stays reachable</td>
+                <td class="col-hl">Yes — overlay reservation preserves full vertical height</td>
+                <td class="col-muted">Only when Dock auto-hide is permanently enabled</td>
+              </tr>
+              <tr>
+                <td>Tunable Spaces transition speed</td>
+                <td class="col-hl">Instant, 100–600 ms, Native pace (no bounce), or macOS original</td>
+                <td class="col-muted">Fixed spring slide or Reduce Motion cross-fade</td>
+              </tr>
+              <tr>
+                <td>Coordinated Dock hiding during rapid Space switches</td>
+                <td class="col-hl">Yes — early-hide handoff + 650 ms reveal hold across chained slides</td>
+                <td class="col-muted">No Dock/Spaces coordination</td>
+              </tr>
+              <tr>
+                <td>System Integrity Protection (SIP)</td>
+                <td class="col-hl">Fully enabled</td>
+                <td class="col-muted">Fully enabled</td>
+              </tr>
+              <tr>
+                <td>Price, License &amp; Privacy</td>
+                <td class="col-hl">Free, MIT / MPL-2.0 / Apache-2.0, zero network requests</td>
+                <td class="col-muted">Built-in</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="container">
-      <div class="cta-box">
-        <h2>Ready for a calmer, faster Mac?</h2>
-        <p>Download the ready-to-run DMG or inspect every line of Swift source code on GitHub.</p>
-        <div class="hero-actions" style="margin-bottom:0;">
-          <a href="https://github.com/haija/Slipstream/releases/latest" class="btn btn-primary">Download Latest DMG</a>
-          <a href="https://github.com/haija/Slipstream" class="btn btn-secondary">View Source on GitHub</a>
+    <section id="install">
+      <div class="container">
+        <div class="section-kicker">04 · Quick Setup</div>
+        <h2>Up and gliding in under a minute.</h2>
+        <p class="section-lead">
+          Slipstream lives quietly in your macOS menu bar with independent toggles for every feature.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Install via Homebrew or DMG</h3>
+            <p>Install in one command with Homebrew Cask, or download <strong>Slipstream-1.0.0-arm64.dmg</strong> from GitHub Releases and drag it to <strong>Applications</strong>:</p>
+            <pre>brew install --cask haija/tap/slipstream</pre>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Allow First Launch</h3>
+            <p>Because Slipstream is ad-hoc signed and not notarized, verify the SHA-256 checksum, then use <a href="https://support.apple.com/en-us/102445" style="color:var(--orange-bright);text-decoration:underline;">Open Anyway</a> in Privacy &amp; Security (or clear the quarantine attribute recursively):</p>
+            <pre>xattr -dr com.apple.quarantine /Applications/Slipstream.app</pre>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Grant Accessibility</h3>
+            <p>Enable <strong>Slipstream</strong> under <strong>System Settings → Privacy &amp; Security → Accessibility</strong>, then toggle <strong>Dock Auto-Hide</strong> and <strong>Smooth Keyboard Switching</strong> from the menu bar. <em>(Because public builds are ad-hoc signed, toggle Accessibility off and back on after replacing the app with a future release.)</em></p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:24px;">
+          <div class="card">
+            <h3>Privacy-First by Design</h3>
+            <p>Slipstream makes zero network connections, collects zero telemetry, filters desktop-switching and Mission Control shortcut key codes (<code>Control + Arrows</code>, <code>Escape</code>, <code>Return</code>) and gesture events, and never records typed text, window titles, or clipboard contents. Local diagnostics in <code>~/Library/Logs/Slipstream/session.log</code> (mode <code>0600</code>) store app bundle IDs, window frames/roles, process/display/Space IDs, shortcut/gesture metadata, OS version, and transition timing.</p>
+          </div>
+          <div class="card">
+            <h3>System Requirements &amp; Honesty</h3>
+            <p>Built for <strong>Apple Silicon</strong> on <strong>macOS 27</strong> with a <strong>bottom Dock</strong>. Because Apple offers no public API for overlay Dock reservation or Space transition pacing, Slipstream uses private APIs with SIP enabled — Space switching checks capabilities at startup and falls back to native switching if unavailable, while future macOS major versions will need compatibility updates.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-kicker">05 · Frequently Asked Questions</div>
+        <h2>Common questions about Slipstream.</h2>
+        <p class="section-lead">
+          Everything you need to know about smart Dock auto-hide, Spaces acceleration, permissions, and safety on macOS.
+        </p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I auto-hide the macOS Dock only when a window overlaps it?</summary>
+            <p>Slipstream brings Linux-style intellihide to macOS: it keeps the native bottom Dock visible when your focused window leaves room and smoothly hides it when a window overlaps the Dock area, without shrinking or shifting maximized windows.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Slipstream resize maximized windows when the Dock appears?</summary>
+            <p>No. Slipstream holds the native Dock open as an overlay while preserving the full-height work area, so maximized windows keep every vertical pixel.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I speed up macOS Spaces desktop switching without disabling SIP?</summary>
+            <p>Yes. Slipstream accelerates <code>Control + Left/Right</code> desktop switching and optionally trims the springy settling tail on trackpad swipes while keeping System Integrity Protection (SIP) fully enabled. You can pick Instant, 100–600 ms, Native pace (no bounce), or macOS original.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why does macOS show a Gatekeeper warning on first launch?</summary>
+            <p>Slipstream is a free, community open-source app that is ad-hoc signed and not notarized. Verify the SHA-256 checksum, then use <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/Slipstream.app</code>).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Slipstream send data over the internet or record keystrokes?</summary>
+            <p>No. Slipstream makes zero network requests, contains zero telemetry, and never records typed text, window titles, or clipboard contents. Local diagnostic logs are stored only on your Mac in <code>~/Library/Logs/Slipstream/session.log</code> with mode <code>0600</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What macOS versions and Macs are supported?</summary>
+            <p>Slipstream 1.0.0 is built for Apple Silicon Macs running macOS 27 with the Dock positioned at the bottom of the screen. You can install it via Homebrew Cask, the Release DMG, or build directly from Swift source.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready for a calmer, faster Mac?</h2>
+          <p>Install via Homebrew Cask, download the ready-to-run DMG, or inspect every line of Swift source code on GitHub.</p>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="https://github.com/haija/Slipstream/releases/latest" class="btn btn-primary">Download Latest DMG</a>
+            <a href="https://github.com/haija/Slipstream" class="btn btn-secondary">View Source on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="container footer-inner">
@@ -741,6 +1060,7 @@
       <div class="footer-links">
         <a href="https://github.com/haija/Slipstream">Repository</a>
         <a href="https://github.com/haija/Slipstream/releases">Releases</a>
+        <a href="https://github.com/haija/homebrew-tap">Homebrew Tap</a>
         <a href="https://github.com/haija/Slipstream/blob/main/THIRD_PARTY.md">Third-Party Notices</a>
         <a href="https://github.com/haija/Slipstream/blob/main/LICENSE">License</a>
       </div>
@@ -752,11 +1072,13 @@
       const track = document.getElementById('track');
       const readout = document.getElementById('pace-readout');
       const buttons = Array.from(document.querySelectorAll('.preset-btn'));
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
       let index = 0;
       let duration = 200;
 
       function apply() {
-        track.style.transition = duration === 0
+        const instant = duration === 0 || (reducedMotion && reducedMotion.matches);
+        track.style.transition = instant
           ? 'none'
           : `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
         track.style.transform = `translateX(-${index * 33.3333}%)`;
@@ -764,8 +1086,12 @@
 
       buttons.forEach(btn => {
         btn.addEventListener('click', () => {
-          buttons.forEach(b => b.classList.remove('active'));
+          buttons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
           duration = Number(btn.dataset.ms);
           readout.textContent = `${btn.dataset.label} · ${duration === 0 ? 'Zero Delay' : 'Smooth'}`;
           index = (index + 1) % 3;
@@ -782,6 +1108,17 @@
         index = (index + 1) % 3;
         apply();
       });
+
+      const copyBtn = document.getElementById('copy-brew');
+      const brewCmd = document.getElementById('brew-cmd');
+      if (copyBtn && brewCmd && navigator.clipboard) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(brewCmd.textContent).then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(() => {});
+        });
+      }
     })();
   </script>
 </body>

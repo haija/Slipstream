@@ -39,8 +39,8 @@ macOS gives you two Dock extremes — always visible (eating vertical space on e
 **Slipstream fixes both together, natively:**
 
 - **Zero-Resize Smart Dock Auto-Hide** — Keeps your native macOS Dock visible when you have space, and smoothly hides it as soon as a focused window overlaps it (with a brief 120 ms stability check to prevent flicker) — without ever shrinking or shifting maximized windows.
-- **Smooth, Tunable Desktop Switching** — Replaces macOS's sluggish `Control + Left / Right` bounce with a silky, native-derived continuous slide whose duration you control — from **Instant** up to **600 ms**, or **Native Pace (No Bounce)**.
-- **Coordinated Transitions** — Hiding the Dock and gliding between Spaces work together as one system, so rapid desktop switches never trigger distracting Dock flicker or stutter.
+- **Smooth, Tunable Desktop Switching** — Replaces macOS's sluggish `Control + Left / Right` bounce with a smooth, native-derived continuous slide whose duration you control — from **Instant** up to **600 ms**, or **Native Pace (No Bounce)**.
+- **Coordinated Transitions** — Coordinates early Dock hiding and a 650 ms reveal hold across chained desktop switches so rapid switches avoid repeated Dock hide/show oscillation.
 - **Faster Trackpad Release *(Experimental)*** — Keeps native 1:1 finger tracking while you swipe, then settles cleanly after release without macOS's lingering rubber-band tail.
 - **Safe & Respectful** — No SIP changes, no kernel extensions, no privileged helpers, no network calls, and automatic restoration of your original Dock auto-hide preference when you stop or quit Slipstream.
 
@@ -76,7 +76,13 @@ Instead of jarring teleportation or waiting for macOS's sluggish deceleration ta
 
 ## Installation
 
-### Option 1: Download the Release DMG *(Recommended)*
+### Option 1: Install via Homebrew Cask *(Fastest)*
+
+```sh
+brew install --cask haija/tap/slipstream
+```
+
+### Option 2: Download the Release DMG
 
 1. Download **`Slipstream-1.0.0-arm64.dmg`** (and optionally its `.sha256` checksum) from the [**Latest Release**](https://github.com/haija/Slipstream/releases/latest).
 2. *(Optional)* Verify the download integrity:
@@ -84,16 +90,16 @@ Instead of jarring teleportation or waiting for macOS's sluggish deceleration ta
    shasum -a 256 -c Slipstream-1.0.0-arm64.dmg.sha256
    ```
 3. Open the `.dmg` and drag **Slipstream** into your **Applications** folder.
-4. **First launch (macOS Gatekeeper note):** Slipstream is a free, community open-source release signed ad-hoc (not notarized with a paid Apple Developer ID). On first launch, macOS will say it cannot verify the developer. To allow it once:
+4. **First launch (macOS Gatekeeper note):** Slipstream is a free, community open-source release that is ad-hoc signed and not notarized. On first launch, macOS will say it cannot verify the developer. To allow it once:
    - Follow Apple's [Open Anyway](https://support.apple.com/en-us/102445) flow in **System Settings → Privacy & Security** (recommended), or
-   - Clear only the quarantine attribute in Terminal:
+   - Clear only the quarantine attribute recursively in Terminal:
      ```sh
-     xattr -d com.apple.quarantine /Applications/Slipstream.app
+     xattr -dr com.apple.quarantine /Applications/Slipstream.app
      ```
 
 > **Upgrading note:** Because public builds are ad-hoc signed, macOS ties the Accessibility grant to the exact binary. After replacing `/Applications/Slipstream.app` with a newer release, toggle **Slipstream** off and back on under **System Settings → Privacy & Security → Accessibility**.
 
-### Option 2: Build From Source
+### Option 3: Build From Source
 
 Requires **Apple Silicon**, **macOS 27**, and **Xcode Command Line Tools** (`xcode-select --install`).
 
@@ -121,6 +127,19 @@ zsh Scripts/package-dmg.sh
    - **Smooth Keyboard Switching** — Enables smooth `Control + Left/Right` Space transitions.
    - **Faster Trackpad Release (Experimental)** — Trims the rubber-band settling tail on 3/4-finger horizontal Space swipes while keeping 1:1 finger tracking.
    - **Desktop Switching Settings…** — Opens the speed slider (`Instant` to `600 ms`) and animation mode picker.
+
+---
+
+## How Slipstream Compares to Native macOS
+
+| Capability | Slipstream | Native macOS |
+| --- | --- | --- |
+| Smart Dock auto-hide on overlap (intellihide) | **Yes — hides on overlap, reveals when clear** | Always shown or always hidden |
+| Preserves full-height maximized windows | **Yes — overlay reservation, zero window resizing** | Only when Dock is always hidden |
+| Tunable smooth Spaces slide (`Instant`–`600 ms`) | **Yes — 8 presets + Native pace (no bounce)** | Fixed slow bounce or Reduce Motion fade |
+| Coordinated Dock + Spaces transitions | **Yes — early-hide handoff + 650 ms reveal hold** | No Dock/Spaces coordination |
+| System Integrity Protection (SIP) | **Fully enabled** | Fully enabled |
+| Open Source & Privacy | **Free, MIT / MPL-2.0 / Apache-2.0, zero network calls** | Built-in |
 
 ---
 

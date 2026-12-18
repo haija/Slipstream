@@ -26,7 +26,12 @@ A lightweight, native macOS menu-bar utility that gets the Dock out of your way 
 
 <br />
 
-<img src="Assets/hero.jpg" alt="Slipstream — Smart Dock Auto-Hide and Smooth Desktop Switching for macOS" width="100%" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="Assets/hero.jpg" />
+  <img src="Assets/slipstream-demo.gif" alt="Animated showcase demonstrating Slipstream zero-resize smart Dock auto-hide and smooth macOS Spaces switching" width="100%" />
+</picture>
+
+<p><sub>Animated product showcase · <a href="https://haija.github.io/Slipstream/#showcase">Watch the 60 fps HD video on the Product Page</a></sub></p>
 
 </div>
 

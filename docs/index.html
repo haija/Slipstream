@@ -29,6 +29,7 @@
   <meta name="twitter:image:alt" content="Slipstream — Smart Dock Auto-Hide and Smooth Spaces for macOS" />
 
   <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preload" as="image" href="assets/video-poster.jpg" fetchpriority="high" />
 
   <!-- Structured Data: SoftwareApplication -->
   <script type="application/ld+json">
@@ -162,7 +163,7 @@
 
     a { color: inherit; text-decoration: none; }
 
-    a:focus-visible, button:focus-visible, summary:focus-visible {
+    a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visible {
       outline: 2px solid var(--orange-bright);
       outline-offset: 3px;
     }
@@ -372,17 +373,27 @@
 
     .showcase-frame {
       position: relative;
+      scroll-margin-top: 84px;
       border-radius: var(--radius-lg);
       padding: 10px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
       box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65), 0 0 80px rgba(255, 107, 26, 0.12);
     }
 
-    .showcase-frame img {
+    .showcase-frame img,
+    .showcase-frame video {
       display: block;
       width: 100%;
       height: auto;
       border-radius: calc(var(--radius-lg) - 8px);
+      background: #090b10;
+    }
+
+    .showcase-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #7c869b;
+      text-align: center;
     }
 
     /* Sections */
@@ -789,9 +800,26 @@
       <div class="hero-meta">
         Zero telemetry &nbsp;·&nbsp; SIP enabled &nbsp;·&nbsp; Menu-bar only &nbsp;·&nbsp; Restores native Dock settings on quit
       </div>
-      <div class="showcase-frame">
-        <img src="assets/hero.jpg" alt="Concept illustration of Slipstream gliding smoothly across macOS Spaces while the Dock conceals" width="1344" height="756" fetchpriority="high" />
+      <div class="showcase-frame" id="showcase">
+        <video
+          id="showcase-video"
+          width="1280"
+          height="720"
+          controls
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          poster="assets/video-poster.jpg"
+          aria-label="Animated 14-second showcase demonstrating Slipstream smart Dock auto-hide and smooth Spaces switching"
+        >
+          <source src="assets/slipstream-demo.mp4" type="video/mp4" />
+          <img src="assets/hero.jpg" alt="Concept illustration of Slipstream gliding smoothly across macOS Spaces while the Dock conceals" width="1344" height="756" />
+        </video>
       </div>
+      <p class="showcase-caption">
+        Animated product showcase (60 fps) · Demonstrating zero-resize Dock intellihide &amp; continuous multi-hop Spaces switching
+      </p>
     </div>
   </header>
 
@@ -1118,6 +1146,36 @@
             setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
           }).catch(() => {});
         });
+      }
+
+      const showcaseVideo = document.getElementById('showcase-video');
+      if (showcaseVideo) {
+        let inView = false;
+        const syncPlayback = () => {
+          if (reducedMotion && reducedMotion.matches) {
+            showcaseVideo.pause();
+            return;
+          }
+          if (inView) {
+            const p = showcaseVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            showcaseVideo.pause();
+          }
+        };
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            inView = entries.some(e => e.isIntersecting);
+            syncPlayback();
+          }, { threshold: 0.25 });
+          io.observe(showcaseVideo);
+        } else {
+          inView = true;
+          syncPlayback();
+        }
+        if (reducedMotion && typeof reducedMotion.addEventListener === 'function') {
+          reducedMotion.addEventListener('change', syncPlayback);
+        }
       }
     })();
   </script>

@@ -811,14 +811,14 @@
           playsinline
           preload="metadata"
           poster="assets/video-poster.jpg"
-          aria-label="Animated 14-second showcase demonstrating Slipstream smart Dock auto-hide and smooth Spaces switching"
+          aria-label="Animated 20-second showcase with audio demonstrating Slipstream smart Dock auto-hide on small-window overlap and maximized windows, smooth Spaces switching, and instant click readiness compared to native macOS"
         >
           <source src="assets/slipstream-demo.mp4" type="video/mp4" />
           <img src="assets/hero.jpg" alt="Concept illustration of Slipstream gliding smoothly across macOS Spaces while the Dock conceals" width="1344" height="756" />
         </video>
       </div>
       <p class="showcase-caption">
-        Animated product showcase (60 fps) · Demonstrating zero-resize Dock intellihide &amp; continuous multi-hop Spaces switching
+        Animated product showcase (60 fps · unmute for audio) · Small-window Dock overlap, zero-resize maximization, smooth Spaces &amp; instant click readiness vs. native macOS
       </p>
     </div>
   </header>
@@ -1151,30 +1151,76 @@
       const showcaseVideo = document.getElementById('showcase-video');
       if (showcaseVideo) {
         let inView = false;
-        const syncPlayback = () => {
-          if (reducedMotion && reducedMotion.matches) {
-            showcaseVideo.pause();
-            return;
-          }
-          if (inView) {
-            const p = showcaseVideo.play();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
-          } else {
+        let userPaused = false;
+        let userPlayed = false;
+        let pendingAutoPause = false;
+        let pendingAutoPlay = false;
+
+        const pauseAutomatically = () => {
+          if (!showcaseVideo.paused) {
+            pendingAutoPause = true;
             showcaseVideo.pause();
           }
         };
+
+        showcaseVideo.addEventListener('pause', () => {
+          if (pendingAutoPause) {
+            pendingAutoPause = false;
+            return;
+          }
+          userPaused = true;
+          userPlayed = false;
+        });
+
+        showcaseVideo.addEventListener('play', () => {
+          if (pendingAutoPlay) {
+            pendingAutoPlay = false;
+          } else {
+            userPlayed = true;
+          }
+          userPaused = false;
+        });
+
+        const syncPlayback = () => {
+          const prefersReduced = !!(reducedMotion && reducedMotion.matches);
+          if (prefersReduced && !userPlayed) {
+            pauseAutomatically();
+            return;
+          }
+          if (inView && !userPaused) {
+            if (showcaseVideo.paused) {
+              pendingAutoPlay = true;
+              const p = showcaseVideo.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(() => { pendingAutoPlay = false; });
+              }
+            }
+          } else if (!inView) {
+            if (prefersReduced) userPlayed = false;
+            pauseAutomatically();
+          }
+        };
+
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver((entries) => {
-            inView = entries.some(e => e.isIntersecting);
+            const last = entries[entries.length - 1];
+            inView = !!(last && last.isIntersecting && last.intersectionRatio >= 0.25);
             syncPlayback();
-          }, { threshold: 0.25 });
+          }, { threshold: [0, 0.25] });
           io.observe(showcaseVideo);
         } else {
           inView = true;
           syncPlayback();
         }
         if (reducedMotion && typeof reducedMotion.addEventListener === 'function') {
-          reducedMotion.addEventListener('change', syncPlayback);
+          reducedMotion.addEventListener('change', () => {
+            if (reducedMotion.matches) {
+              userPlayed = false;
+              pauseAutomatically();
+            } else {
+              syncPlayback();
+            }
+          });
         }
       }
     })();

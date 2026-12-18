@@ -1,0 +1,6 @@
+.build/
+*.dmg
+*.log
+.DS_Store
+*.swp
+*~
